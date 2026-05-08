@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowRight, Activity, Terminal, ShieldAlert, GitCommit, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Activity, Terminal, ShieldAlert, GitCommit, ShieldCheck, FileText } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 const FADE_UP = {
@@ -136,24 +136,28 @@ export function Products() {
       name: "Nexus Core", 
       category: "Data Engine", 
       desc: "The ultimate big-data pipeline tool handling petabytes with zero latency.",
+      caseStudy: "Global Logistics: 10x Data Throughput",
       Preview: NexusSimulation
     },
     { 
       name: "BrainOS", 
       category: "Neural Interface", 
       desc: "Conversational UI framework for enterprise intranets.",
+      caseStudy: "Fortune 500: Automating Helpdesks",
       Preview: BrainOSSimulation
     },
     { 
       name: "Sentinel", 
       category: "Security", 
       desc: "Automated threat response matrix leveraging deep learning.",
+      caseStudy: "FinTech: Zero-Day Threat Mitigation",
       Preview: SentinelSimulation
     },
     { 
       name: "FlowState", 
       category: "Automation", 
       desc: "Drag-and-drop serverless workflow builder.",
+      caseStudy: "Healthcare: Compliance Pipelines",
       Preview: FlowStateSimulation
     }
   ];
@@ -185,10 +189,15 @@ export function Products() {
               </div>
 
               <div className="z-10 bg-transparent flex flex-col flex-1 justify-end">
-                <div className="mb-6">
-                  <span className="text-[10px] uppercase tracking-widest font-bold text-blue-400 mb-3 block">{product.category}</span>
-                  <h3 className="text-2xl font-semibold mb-3 tracking-tighter text-white">{product.name}</h3>
-                  <p className="text-slate-400 font-light text-sm leading-relaxed">{product.desc}</p>
+                <div className="mb-5">
+                  <span className="text-[10px] uppercase tracking-widest font-bold text-blue-400 mb-2 block">{product.category}</span>
+                  <h3 className="text-2xl font-semibold mb-2 tracking-tighter text-white">{product.name}</h3>
+                  <p className="text-slate-400 font-light text-sm leading-relaxed mb-4">{product.desc}</p>
+                  
+                  <div className="flex items-center gap-2 text-[10px] font-bold tracking-widest text-slate-500 hover:text-blue-400 transition-colors cursor-pointer uppercase w-fit group/cs">
+                    <FileText className="w-3 h-3 group-hover/cs:text-blue-400" />
+                    <span>Case Study: {product.caseStudy}</span>
+                  </div>
                 </div>
 
                 <div className="mt-auto flex justify-between items-center w-full border-t border-white/5 pt-4">
